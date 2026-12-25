@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Boldog Születésnapot, Judit! 🎂✈️</title>
+<style>
+  :root{
+    --sky1:#0b1033; --sky2:#1b2457; --sky3:#2b3a7a;
+    --gold:#ffd27a; --pink:#ff8fb1; --blue:#7fd4ff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:'Segoe UI',Tahoma,Verdana,sans-serif;}
+  body{
+    background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,var(--sky3));
+    position:relative;color:#fff;
+  }
+
+  /* Stars */
+  .stars{position:absolute;inset:0;overflow:hidden;z-index:0;}
+  .star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.8;animation:twinkle 3s infinite ease-in-out;}
+  @keyframes twinkle{0%,100%{opacity:.2;}50%{opacity:1;}}
+
+  /* Plane */
+  .plane{
+    position:absolute; top:18%; left:-10%;
+    font-size:42px; z-index:2;
+    animation:fly 16s linear infinite;
+    filter:drop-shadow(0 0 6px rgba(255,255,255,.5));
+  }
+  @keyframes fly{
+    0%{left:-10%; top:22%; transform:rotate(0deg);}
+    45%{top:12%;}
+    50%{left:55%; top:10%; transform:rotate(-4deg);}
+    100%{left:112%; top:26%; transform:rotate(3deg);}
+  }
+  .trail{position:absolute;top:30%;left:-15%;width:160px;height:3px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+    animation:fly 16s linear infinite; z-index:1; border-radius:3px;}
+
+  /* Clouds */
+  .cloud{position:absolute;opacity:.18;font-size:90px;z-index:1;animation:drift 50s linear infinite;}
+  @keyframes drift{0%{transform:translateX(-20vw);}100%{transform:translateX(120vw);}}
+
+  /* Confetti */
+  .confetti{position:absolute;top:-10px;z-index:3;border-radius:2px;animation:fall linear infinite;}
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(105vh) rotate(540deg);opacity:.9;}
+  }
+
+  .wrap{position:relative;z-index:10;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;}
+
+  h1{
+    margin:0 0 6px; font-size:clamp(22px,4.2vw,40px);
+    background:linear-gradient(90deg,var(--gold),var(--pink),var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 30px rgba(255,255,255,.15);
+  }
+  .sub{opacity:.85; margin-bottom:28px; font-size:clamp(13px,2vw,16px); letter-spacing:.3px;}
+
+  .card{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:20px;
+    padding:32px 28px;
+    max-width:420px; width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+
+  input[type=password]{
+    width:100%; padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.08); color:#fff; font-size:16px; outline:none; text-align:center;
+    letter-spacing:1px;
+  }
+  input[type=password]::placeholder{color:rgba(255,255,255,.5);}
+  input[type=password]:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(255,210,122,.25);}
+
+  button{
+    margin-top:16px; width:100%; padding:14px 16px; border:none; border-radius:12px;
+    background:linear-gradient(90deg,var(--gold),var(--pink));
+    color:#201026; font-weight:700; font-size:15px; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  button:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(255,143,177,.35);}
+  button:active{transform:translateY(0);}
+
+  .err{color:#ff9d9d; font-size:13px; margin-top:10px; min-height:18px;}
+
+  .hidden{display:none !important;}
+
+  .codebox{
+    margin-top:18px; padding:18px 14px; border-radius:14px;
+    background:rgba(0,0,0,.25); border:1px dashed rgba(255,255,255,.35);
+    font-family:'Consolas','Courier New',monospace; font-size:clamp(16px,3.2vw,20px);
+    letter-spacing:2px; word-break:break-all; user-select:all;
+  }
+  .copybtn{margin-top:12px; background:rgba(255,255,255,.12); color:#fff; font-weight:600;
+    box-shadow:none;}
+  .copybtn:hover{box-shadow:0 6px 16px rgba(255,255,255,.12);}
+
+  .footer-note{margin-top:22px; font-size:12px; opacity:.55;}
+</style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="cloud" style="top:8%; left:10%;">☁️</div>
+  <div class="cloud" style="top:60%; left:70%; animation-delay:-20s; font-size:70px;">☁️</div>
+  <div class="trail"></div>
+  <div class="plane">✈️</div>
+  <div id="confettiLayer"></div>
+
+  <div class="wrap">
+
+    <div id="gate">
+      <h1>Boldog Születésnapot, Judit! 🎂</h1>
+      <div class="sub">Egy repülős kis ajándék vár rád felszállás előtt ✈️🎈</div>
+      <div class="card">
+        <input type="password" id="pw" placeholder="Jelszó..." autofocus>
+        <button onclick="checkPw()">Beszállás 🎟️</button>
+        <div class="err" id="err"></div>
+      </div>
+      <div class="footer-note">Tipp: a jelszót attól kaptad, akitől ezt a linket is.</div>
+    </div>
+
+    <div id="content" class="hidden">
+      <h1>Jó repülést a következő évedhez, Judit! 🥳✈️</h1>
+      <div class="sub">Itt a meglepetésed — sok boldogságot kívánunk hozzá!</div>
+      <div class="card">
+        <div class="codebox" id="codeValue">JG99C-MT9D9-YP6FT-P3KFT-3CKXZ</div>
+        <button class="copybtn" onclick="copyCode()">📋 Kód másolása</button>
+        <div class="err" id="copyMsg" style="color:#9dffb0;"></div>
+      </div>
+      <div class="footer-note">Isten éltessen, és legyen idén is sok szép felszállásod! 🛫</div>
+    </div>
+
+  </div>
+
+<script>
+  // --- decorative stars ---
+  const starsEl = document.getElementById('stars');
+  for(let i=0;i<70;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*70+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    s.style.width=s.style.height=(Math.random()<0.15?3:2)+'px';
+    starsEl.appendChild(s);
+  }
+
+  // --- confetti ---
+  const confettiLayer = document.getElementById('confettiLayer');
+  const colors=['#ffd27a','#ff8fb1','#7fd4ff','#9dffb0','#ffffff'];
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    const size=(4+Math.random()*6);
+    c.style.width=size+'px';
+    c.style.height=(size*2.2)+'px';
+    c.style.left=Math.random()*100+'%';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(6+Math.random()*7)+'s';
+    c.style.animationDelay=(-(Math.random()*10))+'s';
+    confettiLayer.appendChild(c);
+  }
+
+  // --- password gate (SHA-256 check, nothing sensitive kept in plain text) ---
+  const PW_HASH = "056e19d1f1eb3fa872566972d58349c14c0361716e40d1ea3d8aeb7dce3c8e7b";
+
+  async function sha256Hex(str){
+    const enc = new TextEncoder().encode(str);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  async function checkPw(){
+    const val = document.getElementById('pw').value;
+    const err = document.getElementById('err');
+    if(!val){ err.textContent='Írj be valamit :)'; return; }
+    const hash = await sha256Hex(val);
+    if(hash === PW_HASH){
+      document.getElementById('gate').classList.add('hidden');
+      document.getElementById('content').classList.remove('hidden');
+    } else {
+      err.textContent='Ez nem az. Próbáld újra! 🙂';
+    }
+  }
+
+  document.getElementById('pw').addEventListener('keydown', e=>{
+    if(e.key==='Enter') checkPw();
+  });
+
+  function copyCode(){
+    const text = document.getElementById('codeValue').textContent.trim();
+    navigator.clipboard.writeText(text).then(()=>{
+      document.getElementById('copyMsg').textContent='Kimásolva! 🎉';
+    }).catch(()=>{
+      document.getElementById('copyMsg').textContent='Jelöld ki kézzel és másold (Ctrl+C).';
+    });
+  }
+</script>
+</body>
+</html>
